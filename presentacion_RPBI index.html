@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Manejo de RPBI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: block;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .interactive-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .interactive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .quiz-option {
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            border-color: #60a5fa; /* blue-400 */
+        }
+        .quiz-option.selected {
+            background-color: #3b82f6; /* blue-600 */
+            color: white;
+            border-color: #2563eb; /* blue-700 */
+        }
+        .quiz-option.correct {
+            background-color: #22c55e; /* green-500 */
+            color: white;
+            border-color: #16a34a; /* green-600 */
+        }
+        .quiz-option.incorrect {
+            background-color: #ef4444; /* red-500 */
+            color: white;
+            border-color: #dc2626; /* red-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <div class="p-8 md:p-12 relative">
+            <!-- Slides Container -->
+            <div id="slides-container">
+                <!-- Slide 1: Title -->
+                <div class="slide active fade-in" data-slide="1">
+                    <div class="text-center h-[500px] flex flex-col justify-center">
+                        <span class="text-xl md:text-2xl font-semibold text-blue-600">Manejo Correcto de</span>
+                        <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mt-2 mb-4">Residuos Peligrosos Biológico-Infecciosos (RPBI)</h1>
+                        <p class="text-lg md:text-xl text-gray-500">Una guía basada en la NOM-087-SEMARNAT-SSA1-2002</p>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Definition -->
+                <div class="slide" data-slide="2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">¿Qué son los RPBI?</h2>
+                    <div class="space-y-4 text-lg text-gray-700">
+                        <p>Son aquellos materiales generados durante los servicios de atención médica que contengan agentes biológico-infecciosos y que puedan causar efectos nocivos a la salud y al ambiente.</p>
+                        <blockquote class="border-l-4 border-blue-500 pl-4 italic text-gray-600">
+                           "Cualquier organismo que sea capaz de producir enfermedad. Para ello se requiere que el microorganismo tenga capacidad de producir daño, esté en una concentración suficiente, en un ambiente propicio, tenga una vía de entrada y se encuentre en contacto con una persona susceptible."
+                        </blockquote>
+                        <p class="font-semibold text-blue-700">Su correcta gestión no es opcional, es una obligación para proteger a todos.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Importance -->
+                <div class="slide" data-slide="3">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">¿Por qué es crucial su manejo?</h2>
+                    <div class="grid md:grid-cols-2 gap-6 text-gray-700">
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h3 class="font-bold text-xl text-red-700 mb-2">Riesgos para la Salud</h3>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>Transmisión de enfermedades (VIH, Hepatitis B/C).</li>
+                                <li>Infecciones en personal médico, de limpieza y pacientes.</li>
+                                <li>Pinchazos accidentales con material punzocortante.</li>
+                                <li>Riesgos para la comunidad por mal desecho.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h3 class="font-bold text-xl text-green-700 mb-2">Impacto Ambiental</h3>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>Contaminación de suelos y mantos acuíferos.</li>
+                                <li>Daño a la fauna local.</li>
+                                <li>Dispersión de microorganismos patógenos.</li>
+                                <li>Generación de focos de infección en tiraderos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: NOM-087 -->
+                <div class="slide" data-slide="4">
+                     <h2 class="text-3xl font-bold text-gray-800 mb-6">La Norma que nos Guía</h2>
+                    <div class="text-center">
+                        <p class="text-xl text-gray-600 mb-4">La gestión de los RPBI en México está regulada por la:</p>
+                        <div class="bg-gray-800 text-white p-6 rounded-lg inline-block shadow-lg">
+                            <h3 class="text-2xl font-bold">NOM-087-SEMARNAT-SSA1-2002</h3>
+                        </div>
+                        <p class="mt-4 text-lg text-gray-700 max-w-2xl mx-auto">Esta Norma Oficial Mexicana establece la clasificación de los RPBI así como las especificaciones para su manejo, desde la generación hasta la disposición final.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 5: Classification (Interactive) -->
+                <div class="slide" data-slide="5">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Clasificación de los RPBI</h2>
+                    <p class="text-gray-600 mb-6">Haz clic en cada categoría para saber más. El conocimiento es el primer paso.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <button onclick="showDetail('sangre')" class="interactive-btn p-4 bg-red-500 text-white rounded-lg text-lg font-semibold">Sangre</button>
+                        <button onclick="showDetail('cultivos')" class="interactive-btn p-4 bg-red-600 text-white rounded-lg text-lg font-semibold">Cultivos y Cepas</button>
+                        <button onclick="showDetail('patologicos')" class="interactive-btn p-4 bg-yellow-500 text-black rounded-lg text-lg font-semibold">Patológicos</button>
+                        <button onclick="showDetail('no_anatomicos')" class="interactive-btn p-4 bg-red-700 text-white rounded-lg text-lg font-semibold">No Anatómicos</button>
+                        <button onclick="showDetail('punzocortantes')" class="interactive-btn p-4 bg-red-800 text-white rounded-lg text-lg font-semibold">Punzocortantes</button>
+                    </div>
+                    <div id="detail-box" class="mt-6 p-4 bg-gray-100 rounded-lg text-gray-700 min-h-[100px] transition-all duration-300">
+                        Selecciona una categoría.
+                    </div>
+                </div>
+
+                <!-- Slide 6: Sangre -->
+                <div class="slide" data-slide="6">
+                    <h2 class="text-3xl font-bold text-red-600 mb-6">1. La Sangre</h2>
+                    <div class="space-y-4 text-lg text-gray-700">
+                        <p>Se considera RPBI la sangre y sus componentes, pero <span class="font-bold">únicamente en su forma líquida</span>.</p>
+                        <ul class="list-disc list-inside space-y-2 bg-red-50 p-4 rounded-lg">
+                           <li>Sangre total.</li>
+                           <li>Plasma, suero y otros hemoderivados.</li>
+                           <li>Células sanguíneas (paquetes globulares).</li>
+                        </ul>
+                        <p class="font-semibold text-gray-800">Importante: La sangre seca o manchada en un material que no está saturado, no se considera RPBI.</p>
+                    </div>
+                </div>
+                
+                <!-- Slide 7: Cultivos y Cepas -->
+                <div class="slide" data-slide="7">
+                    <h2 class="text-3xl font-bold text-red-700 mb-6">2. Cultivos y Cepas</h2>
+                     <div class="space-y-4 text-lg text-gray-700">
+                        <p>Generados en los procedimientos de diagnóstico e investigación, así como los utensilios desechables usados para contenerlos, transferirlos, inocularlos y mezclarlos.</p>
+                        <ul class="list-disc list-inside space-y-2 bg-red-50 p-4 rounded-lg">
+                           <li>Placas de Petri con cultivos.</li>
+                           <li>Tubos de ensayo con muestras biológicas para cultivo.</li>
+                           <li>Instrumentos de plástico usados para manipularlos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 8: Patologicos -->
+                <div class="slide" data-slide="8">
+                    <h2 class="text-3xl font-bold text-yellow-500 mb-6">3. Patológicos</h2>
+                     <div class="space-y-4 text-lg text-gray-700">
+                        <p>Son los tejidos, órganos y partes del cuerpo que se extirpan o remueven durante las necropsias, cirugías u otro tipo de intervención quirúrgica, <span class="font-bold">que no se encuentren en formol</span>.</p>
+                        <ul class="list-disc list-inside space-y-2 bg-yellow-50 p-4 rounded-lg">
+                           <li>Placentas y otras muestras de tejido.</li>
+                           <li>Partes del cuerpo y órganos.</li>
+                           <li>Cadáveres de animales de laboratorio inoculados.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Slide 9: No Anatomicos -->
+                <div class="slide" data-slide="9">
+                    <h2 class="text-3xl font-bold text-red-700 mb-6">4. No Anatómicos</h2>
+                     <div class="space-y-4 text-lg text-gray-700">
+                        <p>Son recipientes desechables que contengan sangre líquida y materiales de curación empapados, saturados o goteando sangre o fluidos corporales.</p>
+                        <ul class="list-disc list-inside space-y-2 bg-red-50 p-4 rounded-lg">
+                           <li>Gasas y algodones saturados de sangre.</li>
+                           <li>Guantes quirúrgicos con sangre visible y goteando.</li>
+                           <li>Sistemas de succión cerrados con fluidos.</li>
+                           <li>Materiales de curación con esputo o secreciones pulmonares de pacientes con tuberculosis.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Slide 10: Punzocortantes -->
+                <div class="slide" data-slide="10">
+                    <h2 class="text-3xl font-bold text-red-800 mb-6">5. Punzocortantes</h2>
+                     <div class="space-y-4 text-lg text-gray-700">
+                        <p>Son aquellos que han estado en contacto con humanos o animales o sus muestras biológicas durante el diagnóstico y tratamiento.</p>
+                        <ul class="list-disc list-inside space-y-2 bg-red-50 p-4 rounded-lg">
+                           <li>Agujas de jeringas desechables y de sutura.</li>
+                           <li>Bisturís y hojas de bisturí.</li>
+                           <li>Lancetas y navajas.</li>
+                           <li>Catéteres tipo aguja (ej. punzocat).</li>
+                           <li>Vidrio roto de laboratorio que haya contenido agentes infecciosos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 11: Identification -->
+                <div class="slide" data-slide="11">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Paso 1: Identificación</h2>
+                    <p class="text-lg text-gray-700 mb-4">Todo comienza aquí. La correcta identificación en el punto de generación es <span class="font-bold">la fase más importante</span> para evitar la contaminación cruzada y la reclasificación de residuos comunes.</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-green-100 p-4 rounded-lg border border-green-300">
+                            <h3 class="font-bold text-green-800 mb-2">Sí es RPBI</h3>
+                            <p>Desechar en los contenedores específicos según su tipo.</p>
+                        </div>
+                        <div class="bg-red-100 p-4 rounded-lg border border-red-300">
+                            <h3 class="font-bold text-red-800 mb-2">No es RPBI</h3>
+                             <p>Manejar como residuo municipal o basura común.</p>
+                        </div>
+                    </div>
+                     <p class="mt-6 text-center italic text-gray-500">"Ante la duda, considerarlo como RPBI."</p>
+                </div>
+
+                <!-- Slide 12: Packaging (Interactive) -->
+                <div class="slide" data-slide="12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Paso 2: Envasado</h2>
+                    <p class="text-gray-600 mb-6">Cada tipo de residuo tiene un envase específico. Haz clic en los contenedores para ver qué se deposita en cada uno.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="showContainerDetail('bolsa_roja')" class="interactive-btn p-4 bg-red-500 text-white rounded-lg text-center cursor-pointer">
+                            <h3 class="font-bold text-lg">Bolsa Roja</h3>
+                            <p class="text-sm">Polietileno</p>
+                        </div>
+                         <div onclick="showContainerDetail('bolsa_amarilla')" class="interactive-btn p-4 bg-yellow-400 text-black rounded-lg text-center cursor-pointer">
+                            <h3 class="font-bold text-lg">Bolsa Amarilla</h3>
+                             <p class="text-sm">Polietileno</p>
+                        </div>
+                         <div onclick="showContainerDetail('recipiente_rojo')" class="interactive-btn p-4 bg-red-700 text-white rounded-lg text-center cursor-pointer">
+                            <h3 class="font-bold text-lg">Recipiente Rígido Rojo</h3>
+                            <p class="text-sm">Polipropileno</p>
+                        </div>
+                         <div onclick="showContainerDetail('recipiente_amarillo')" class="interactive-btn p-4 bg-yellow-500 text-black rounded-lg text-center cursor-pointer">
+                            <h3 class="font-bold text-lg">Recipiente Rígido Amarillo</h3>
+                            <p class="text-sm">Polipropileno</p>
+                        </div>
+                    </div>
+                     <div id="container-detail-box" class="mt-6 p-4 bg-gray-100 rounded-lg text-gray-700 min-h-[100px] transition-all duration-300">
+                        Selecciona un contenedor.
+                    </div>
+                </div>
+                
+                <!-- Slide 13: Packaging Details -->
+                <div class="slide" data-slide="13">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Especificaciones de Envasado</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="w-16 h-16 bg-red-500 rounded-lg mr-4 flex-shrink-0"></div>
+                            <div>
+                                <h3 class="font-bold">Bolsa Roja (Sólidos)</h3>
+                                <p class="text-gray-600">No anatómicos, cultivos y cepas, material de curación saturado.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <div class="w-16 h-16 bg-red-700 rounded-lg mr-4 flex-shrink-0"></div>
+                             <div>
+                                <h3 class="font-bold">Recipiente Rígido Rojo (Punzocortantes)</h3>
+                                <p class="text-gray-600">Agujas, bisturís, lancetas, etc. Llenar hasta el 80%.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <div class="w-16 h-16 bg-yellow-400 rounded-lg mr-4 flex-shrink-0"></div>
+                            <div>
+                                <h3 class="font-bold">Bolsa Amarilla (Patológicos Sólidos)</h3>
+                                <p class="text-gray-600">Tejidos, órganos, partes del cuerpo (que no estén en formol).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <div class="w-16 h-16 bg-yellow-500 rounded-lg mr-4 flex-shrink-0"></div>
+                            <div>
+                                <h3 class="font-bold">Recipiente Rígido Amarillo (Líquidos)</h3>
+                                <p class="text-gray-600">Sangre líquida y fluidos corporales (excepto orina y excremento).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Slide 14: Temporary Storage -->
+                <div class="slide" data-slide="14">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Paso 3: Almacenamiento Temporal</h2>
+                    <p class="text-lg text-gray-700 mb-4">Los RPBI deben almacenarse en un área específica antes de ser recolectados. Este sitio debe cumplir con:</p>
+                    <ul class="list-disc list-inside space-y-3 text-gray-700 bg-gray-50 p-6 rounded-lg">
+                        <li>Estar separado de áreas de pacientes, cocinas, etc.</li>
+                        <li>Estar techado, con ventilación y de fácil acceso para recolección.</li>
+                        <li>Tener señalamientos de "Peligro" y "Acceso Restringido".</li>
+                        <li>Contar con sistemas de contención de derrames.</li>
+                        <li>No exceder los tiempos máximos de almacenamiento según el nivel del generador.</li>
+                    </ul>
+                </div>
+
+                <!-- Slide 15: Collection, Transport & Treatment -->
+                <div class="slide" data-slide="15">
+                     <h2 class="text-3xl font-bold text-gray-800 mb-6">Pasos 4 y 5: Recolección y Tratamiento</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-700">Recolección y Transporte Externo</h3>
+                            <p class="text-gray-700">Realizado solo por empresas autorizadas por SEMARNAT. Los vehículos deben estar debidamente identificados y equipados para emergencias.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-700">Tratamiento</h3>
+                            <p class="text-gray-700">Los RPBI deben ser tratados por métodos físicos o químicos que garanticen la eliminación de microorganismos patógenos para que dejen de ser peligrosos.</p>
+                             <div class="mt-2 flex space-x-4">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-medium">Autoclave (Vapor a presión)</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full font-medium">Incineración</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-medium">Desinfección Química</span>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 16: Quiz -->
+                <div class="slide" data-slide="16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">¡Ponte a prueba!</h2>
+                    <p class="text-gray-600 mb-6">Selecciona la respuesta correcta para la siguiente pregunta:</p>
+                    <div id="quiz-container">
+                        <p class="text-lg font-semibold mb-4">Una gasa con unas pocas gotas de sangre seca, ¿dónde se desecha?</p>
+                        <div class="space-y-3">
+                            <div class="quiz-option p-4 rounded-lg border-2" onclick="selectAnswer(this, false)">A) En la bolsa roja, porque tuvo contacto con sangre.</div>
+                            <div class="quiz-option p-4 rounded-lg border-2" onclick="selectAnswer(this, true)">B) En la basura municipal, porque no está saturada ni goteando.</div>
+                            <div class="quiz-option p-4 rounded-lg border-2" onclick="selectAnswer(this, false)">C) En la bolsa amarilla, porque es un residuo biológico.</div>
+                        </div>
+                        <div id="quiz-feedback" class="mt-4 text-lg font-medium"></div>
+                    </div>
+                </div>
+
+                <!-- Slide 17: Conclusion -->
+                <div class="slide" data-slide="17">
+                    <div class="text-center h-[500px] flex flex-col justify-center">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-6">Conclusión</h2>
+                        <p class="text-xl text-gray-700 max-w-2xl mx-auto mb-8">El manejo adecuado de los RPBI es una responsabilidad compartida que protege nuestra salud, el medio ambiente y a nuestra comunidad. Seguir la norma no es solo cumplir una ley, es un acto de conciencia y cuidado.</p>
+                        <h3 class="text-3xl font-bold text-blue-600">¡Gracias!</h3>
+                         <p class="text-lg text-gray-500 mt-2">¿Preguntas?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="absolute bottom-0 left-0 right-0 p-8 flex justify-between items-center">
+                <button id="prevBtn" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-6 rounded-lg transition-colors" disabled>Anterior</button>
+                <div id="slide-counter" class="text-gray-500 font-medium">1 / 17</div>
+                <button id="nextBtn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 17;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slide-counter');
+
+        function updateSlideView() {
+            slides.forEach(slide => {
+                if (parseInt(slide.dataset.slide) === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+            slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlideView();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlideView();
+            }
+        });
+
+        // Interactive slide 5
+        const detailBox = document.getElementById('detail-box');
+        const details = {
+            sangre: '<strong>Sangre:</strong> Únicamente en su forma líquida. Incluye sus derivados como plasma y suero. La sangre seca no es RPBI.',
+            cultivos: '<strong>Cultivos y Cepas:</strong> Usados para diagnóstico e investigación. Incluye los utensilios desechables para manipularlos.',
+            patologicos: '<strong>Patológicos:</strong> Tejidos, órganos y partes del cuerpo removidas en cirugías o necropsias, que no estén en formol.',
+            no_anatomicos: '<strong>No Anatómicos:</strong> Materiales de curación o recipientes empapados, saturados o goteando sangre o fluidos infecciosos.',
+            punzocortantes: '<strong>Punzocortantes:</strong> Objetos afilados que han estado en contacto con humanos o animales, como agujas, bisturís y lancetas.'
+        };
+        function showDetail(category) {
+            detailBox.innerHTML = details[category];
+        }
+
+        // Interactive slide 12
+        const containerDetailBox = document.getElementById('container-detail-box');
+        const containerDetails = {
+            bolsa_roja: '<strong>Bolsa Roja:</strong> Para sólidos no anatómicos, cultivos, cepas y materiales de curación saturados. Debe llenarse al 80%.',
+            bolsa_amarilla: '<strong>Bolsa Amarilla:</strong> Para sólidos patológicos (tejidos, órganos, etc.). Debe llenarse al 80%.',
+            recipiente_rojo: '<strong>Recipiente Rígido Rojo:</strong> Exclusivamente para todo tipo de punzocortantes. Debe ser resistente y cerrarse herméticamente. Llenar al 80%.',
+            recipiente_amarillo: '<strong>Recipiente Rígido Amarillo:</strong> Para líquidos patológicos, como sangre líquida y otros fluidos corporales en forma líquida (excepto orina y excremento).',
+        };
+        function showContainerDetail(container) {
+            containerDetailBox.innerHTML = containerDetails[container];
+        }
+
+        // Interactive slide 16 (Quiz)
+        let answerSelected = false;
+        function selectAnswer(option, isCorrect) {
+            if (answerSelected) return;
+
+            const feedbackEl = document.getElementById('quiz-feedback');
+            document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+            
+            option.classList.add('selected');
+            answerSelected = true;
+
+            setTimeout(() => {
+                option.classList.remove('selected');
+                if (isCorrect) {
+                    option.classList.add('correct');
+                    feedbackEl.textContent = '¡Correcto! La sangre seca en pequeñas cantidades no hace que un material sea un RPBI.';
+                    feedbackEl.style.color = '#16a34a';
+                } else {
+                    option.classList.add('incorrect');
+                    feedbackEl.textContent = 'Incorrecto. La respuesta correcta es la B. Solo se considera RPBI si está saturado o goteando.';
+                    feedbackEl.style.color = '#dc2626';
+                    // Highlight the correct answer
+                    document.querySelectorAll('.quiz-option')[1].classList.add('correct');
+                }
+            }, 500);
+        }
+
+        updateSlideView();
+    </script>
+</body>
+</html>
+-
