@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso de Fabricación - Paletas de Malvavisco</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .process-flow {
+            padding: 40px;
+        }
+
+        .process-step {
+            display: flex;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .step-content {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .step-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .substeps {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .substep {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .substep-title {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .substep-text {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .process-step {
+                flex-direction: column;
+            }
+
+            .step-number {
+                min-width: 100%;
+                padding: 20px;
+                font-size: 1.5em;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍭 Proceso de Fabricación</h1>
+            <p>Paletas de Malvavisco con Chocolate y Decoración de Payaso</p>
+        </header>
+
+        <div class="process-flow">
+            <!-- Proceso 1 -->
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">Preparación de Ingredientes</div>
+                    <div class="step-description">
+                        Selección y preparación de materias primas de alta calidad para garantizar el producto final.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Malvaviscos</div>
+                            <div class="substep-text">Preparación en grandes cantidades de malvaviscos de alta calidad que servirán como base de la paleta.</div>
+                        </div>
+                        <div class="substep">
+                            <div class="substep-title">Chocolate</div>
+                            <div class="substep-text">Selección de chocolate para repostería (semiamargo o con leche) según especificaciones de la receta.</div>
+                        </div>
+                        <div class="substep">
+                            <div class="substep-title">Gomitas</div>
+                            <div class="substep-text">Elección de gomitas de colores y formas variadas para decoración con aspecto de payaso.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso 2 -->
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">Producción del Malvavisco</div>
+                    <div class="step-description">
+                        Elaboración del malvavisco mediante proceso térmico y mecánico controlado.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Mezcla de Ingredientes</div>
+                            <div class="substep-text">Preparación de jarabe a base de <span class="highlight">azúcar, agua y gelatina</span>, cocido a altas temperaturas y batido hasta obtener textura esponjosa.</div>
+                        </div>
+                        <div class="substep">
+                            <div class="substep-title">Formación</div>
+                            <div class="substep-text">Depósito del malvavisco en moldes o banda transportadora, con corte en porciones adecuadas para paletas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso 3 -->
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">Inserción de Palitos</div>
+                    <div class="step-description">
+                        Proceso automatizado para garantizar la correcta fijación del soporte.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Automatización</div>
+                            <div class="substep-text">Inserción automática de palitos de madera o plástico en cada malvavisco, asegurando sujeción firme para evitar desprendimiento durante el consumo.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso 4 -->
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title">Cobertura de Chocolate</div>
+                    <div class="step-description">
+                        Aplicación uniforme de chocolate mediante proceso de inmersión controlada.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Derretido del Chocolate</div>
+                            <div class="substep-text">Fusión del chocolate en tanques de gran capacidad con <span class="highlight">temperaturas controladas</span>. Adición opcional de manteca vegetal para mejorar fluidez y brillo.</div>
+                        </div>
+                        <div class="substep">
+                            <div class="substep-title">Inmersión</div>
+                            <div class="substep-text">Sumersión de malvaviscos con palito en chocolate derretido mediante máquina especializada que garantiza cobertura uniforme y completa.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso 5 -->
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title">Decoración Manual</div>
+                    <div class="step-description">
+                        Proceso artesanal que otorga el carácter distintivo del producto.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Toque Artesanal</div>
+                            <div class="substep-text">Colocación manual de ojos y boca de gomita en estación de decoración, fundamental para el carácter distintivo y divertido del producto.</div>
+                        </div>
+                        <div class="substep">
+                            <div class="substep-title">Creatividad</div>
+                            <div class="substep-text">Uso de diferentes combinaciones de gomitas por parte de los trabajadores para crear <span class="highlight">expresiones únicas</span> en cada paleta.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso 6 -->
+            <div class="process-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <div class="step-title">Enfriamiento Final</div>
+                    <div class="step-description">
+                        Solidificación controlada del chocolate para mantener calidad y presentación.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Túnel de Enfriamiento</div>
+                            <div class="substep-text">Paso de las paletas decoradas por túnel de enfriamiento donde el chocolate se endurece rápidamente, asegurando que la cobertura mantenga su forma y textura óptimas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso 7 -->
+            <div class="process-step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <div class="step-title">Empaque</div>
+                    <div class="step-description">
+                        Control de calidad y empaquetado automatizado del producto terminado.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Verificación de Calidad</div>
+                            <div class="substep-text">Inspección previa al empaque para asegurar que cada paleta cumpla con los <span class="highlight">estándares de apariencia y sabor</span> establecidos.</div>
+                        </div>
+                        <div class="substep">
+                            <div class="substep-title">Empaque Automático</div>
+                            <div class="substep-text">Empaquetado de paletas en cajas mediante máquinas automáticas, incluyendo colocación de etiquetas correspondientes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso 8 -->
+            <div class="process-step">
+                <div class="step-number">8</div>
+                <div class="step-content">
+                    <div class="step-title">Distribución</div>
+                    <div class="step-description">
+                        Logística y entrega del producto a puntos de venta.
+                    </div>
+                    <div class="substeps">
+                        <div class="substep">
+                            <div class="substep-title">Logística</div>
+                            <div class="substep-text">Envío de paletas a diferentes puntos de venta mediante planificación de rutas de distribución optimizadas para asegurar que lleguen <span class="highlight">frescas a los consumidores</span>.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Proceso de Fabricación Industrial - Paletas de Malvavisco con Chocolate</p>
+            <p>Documento generado para control de procesos de producción</p>
+        </footer>
+    </div>
+</body>
+</html>
